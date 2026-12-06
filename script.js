@@ -42,15 +42,11 @@ function updateCart() {
 
         cartItems.innerHTML += `
             <div class="cart-item">
-
                 <h4>${item.name}</h4>
-
                 <p>$${item.price.toFixed(2)}</p>
-
                 <button onclick="removeFromCart(${index})">
                     REMOVE
                 </button>
-
             </div>
         `;
 
@@ -61,7 +57,6 @@ function updateCart() {
     }
 
     cartTotal.textContent = total.toFixed(2);
-
     cartButton.textContent = `Cart (${cart.length})`;
 
     amazonButton.style.display = cart.length > 0 ? "block" : "none";
@@ -73,11 +68,8 @@ function updateCart() {
 // =====================================
 
 function removeFromCart(index) {
-
     cart.splice(index, 1);
-
     updateCart();
-
 }
 
 
@@ -126,66 +118,60 @@ featuredButtons.forEach(button => {
 const products = [
 
     {
-    name: "Nike Mercurial Vapor",
-    category: "cleats",
-    price: 119.99,
-    image: "images/mercurial-vapor.jpg",
-    url: "https://www.nike.com/w/nike-mercurial-vapor-soccer-shoes-1gdj0z1r20mzy7ok",
-    page: "product.html"
-
-},
+        name: "Nike Mercurial Vapor",
+        category: "cleats",
+        price: 119.99,
+        image: "Images/mercurial-vapor.jpg",
+        url: "https://www.nike.com/w/nike-mercurial-vapor-soccer-shoes-1gdj0z1r20mzy7ok",
+        page: "product.html"
+    },
 
     {
         name: "Adidas Predator Elite",
         category: "cleats",
         price: 149.99,
-        image: "images/predator-elite.jpg",
+        image: "Images/predator-elite.jpg",
         url: "https://www.adidas.com/us/search?q=perdator+elite",
         page: "predator.html"
-},
+    },
 
-   {
+    {
         name: "Liverpool FC 26-27 Home Kit",
         category: "jerseys",
         price: 99.99,
-        image: "images/liverpool-kit.jpg",
+        image: "Images/liverpool-kit.jpg",
         url: "https://www.adidas.com/us/search?q=liverpool+home+kit",
         page: "liverpool.html"
-
     },
-  
+
     {
         name: "Performance Training Jersey",
         category: "jerseys",
         price: 49.99,
-        image: "images/training-jersey.jpg",
+        image: "Images/training-jersey.jpg",
         url: "https://www.adidas.com/us/tiro-26-competition-training-jersey/KA7592.html",
         page: "jersey.html"
-
     },
 
     {
         name: "Training Essentials Kit",
         category: "accessories",
         price: 34.99,
-        image: "images/training-kit.jpg",
+        image: "Images/training-kit.jpg",
         url: "https://www.walmart.com/ip/Agility-Ladder-Speed-Training-Equipment-Set-4-Agility-Hurdles-20ft-Ladder-Cones-Parachute-5-Bands/20887814047?wmlspartner=wlpa&selectedSellerId=103125690&gclsrc=aw.ds&&adid=2222222222720887814047_103125690_205542043434_24256077593&wl0=&wl1=g&wl2=c&wl3=832970576571&wl4=pla-2507424389006&wl5=9011692&wl6=&wl7=&wl8=&wl9=pla&wl10=5793842811&wl11=online&wl12=20887814047_103125690&veh=sem&gad_source=4&gad_campaignid=24256077593&gclid=Cj0KCQiAic_YBhDZARIsAK9OqTu9JTxXTnj_dYPv7WHJ4faw2kYavU5TWLh4CvqMbAtj0k2QPdqz2YAaAhQ8EALw_wcB",
         page: "training-kit.html"
-
     },
 
     {
         name: "Soccer Training Cones",
         category: "accessories",
         price: 14.99,
-        image: "images/training-cones.jpg",
+        image: "Images/training-cones.jpg",
         url: "https://www.amazon.com/gp/aw/d/B01LWP5LP9?pd_rd_plhdr=t&hsa_cr_id=0&qid=1796525708&sr=1-1-fec03104-6f11-4242-8f79-15fae2896f66&i=aps&aref=1BnRum5p4Z&_encoding=UTF8&ref_=sbx_s_sparkle_sbtcd_asin_0_title&pd_rd_w=ZstDZ&content-id=amzn1.sym.22e060df-ce87-467b-805a-61b8bd37fbe9%3Aamzn1.sym.22e060df-ce87-467b-805a-61b8bd37fbe9&pf_rd_p=22e060df-ce87-467b-805a-61b8bd37fbe9&pf_rd_r=4S9Y3DERRZSCRNRPKXDX&pd_rd_wg=JBz7M&pd_rd_r=3f79b5ea-1bf0-4b7b-bbc0-c4d69b41bd84&th=1",
         page: "cones.html"
-
     }
 
 ];
-
 
 
 // =====================================
@@ -298,6 +284,7 @@ filterButtons.forEach(button => {
 
 });
 
+
 // =====================================
 // AMAZON PURCHASE BUTTON
 // =====================================
@@ -316,6 +303,8 @@ amazonButton.addEventListener("click", () => {
     window.open(amazonURL, "_blank");
 
 });
+
+
 // =====================================
 // CATEGORY CARD NAVIGATION
 // =====================================
