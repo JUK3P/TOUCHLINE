@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TOUCHLINE | Soccer Equipment</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -17,19 +17,19 @@
         <div class="logo">TOUCH<span>LINE</span></div>
 
         <nav>
-            <a href="#">Home</a>
+            <a href="#home">Home</a>
             <a href="#cleats">Cleats</a>
             <a href="#jerseys">Jerseys</a>
             <a href="#accessories">Accessories</a>
         </nav>
 
-       <button class="cart" id="cart-toggle">
+       <button class="cart" id="cart-toggle" type="button">
     Cart (0)
 </button>
     </header>
 
     <!-- HERO SECTION -->
-    <section class="hero">
+    <section class="hero" id="home">
         <div class="hero-content">
             <p class="subtitle">QUALITY GEAR. QUALITY PERFORMANCE.</p>
 
@@ -89,42 +89,42 @@
         <div class="product-card">
            <div class="product-image">
     <a href="f50.html">
-        <img src="Images/featured-cleats.jpg" alt="Soccer cleats">
+        <img src="Images/featured-cleats.jpg" alt="Adidas F50 Elite soccer cleats">
     </a>
 </div>
             <div class="product-info">
                 <p class="product-category">FOOTWEAR</p>
               <h3><a href="f50.html">Adidas F50 Elite</a></h3>
                 <p class="price">$207.99</p>
-                <button class="add-to-cart">ADD TO CART</button>
+                <button class="add-to-cart" type="button">ADD TO CART</button>
             </div>
         </div>
 
         <div class="product-card">
             <div class="product-image">
     <a href="inter.html">
-        <img src="Images/featured-jersey.jpg" alt="Soccer jersey">
+        <img src="Images/featured-jersey.jpg" alt="Inter Milan 26/27 Away Kit jersey">
     </a>
 </div>
             <div class="product-info">
                 <p class="product-category">APPAREL</p>
               <h3><a href="inter.html">Inter Milan 26/27 Away Kit</a></h3>
                 <p class="price">$99.99</p>
-                <button class="add-to-cart">ADD TO CART</button>
+                <button class="add-to-cart" type="button">ADD TO CART</button>
             </div>
         </div>
 
         <div class="product-card">
             <div class="product-image">
     <a href="shin-guards.html">
-        <img src="Images/featured-accessories.jpg" alt="Soccer accessories">
+        <img src="Images/featured-accessories.jpg" alt="Adidas Tiro Club soccer shin guards">
     </a>
 </div>
             <div class="product-info">
                 <p class="product-category">ACCESSORIES</p>
                 <h3><a href="shin-guards.html">Adidas Tiro Club Soccer Shin Guards</a></h3>
                 <p class="price">$9.59</p>
-                <button class="add-to-cart">ADD TO CART</button>
+                <button class="add-to-cart" type="button">ADD TO CART</button>
             </div>
         </div>
 
@@ -169,13 +169,16 @@
         </p>
 
     </div>
+
+</section>
+
 <!-- BRANDS SHOWCASE -->
 
 <section class="brands" id="brands">
 
     <div class="section-heading">
         <p>THE BEST IN THE GAME</p>
-        <h2> OUR TRUSTED BRANDS</h2>
+        <h2>OUR TRUSTED BRANDS</h2>
     </div>
 
     <div class="brand-list">
@@ -220,15 +223,13 @@
     </div>
 
 </footer>
-</section>
 
-    <!-- JAVASCRIPT -->
-     <!-- SHOPPING CART PANEL -->
+    <!-- SHOPPING CART PANEL -->
 
 <div class="cart-panel" id="cart-panel">
     <div class="cart-header">
         <h2>YOUR CART</h2>
-        <button id="close-cart">✕</button>
+        <button id="close-cart" type="button" aria-label="Close cart">✕</button>
     </div>
 
     <div id="cart-items">
@@ -238,11 +239,13 @@
    <div class="cart-total">
     <h3>Total: $<span id="cart-total">0.00</span></h3>
 
-    <button id="amazon-button">
+    <button id="amazon-button" type="button">
         BUY FROM AMAZON
     </button>
 </div>
 </div>
+
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 </body>
 </html>
