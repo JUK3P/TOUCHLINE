@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adidas Predator Pro Goalkeeper Gloves | TOUCHLINE</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">TOUCHLINE<span>.</span></a>
+        <a href="index.html" class="back-link">BACK TO SHOP</a>
+    </nav>
+
+    <section class="product-page">
+
+        <div class="product-page-image">
+            <img src="Images/goalkeeper-gloves.jpg"
+                 alt="Adidas Predator Pro goalkeeper gloves">
+        </div>
+
+        <div class="product-page-info">
+
+            <p class="product-category">ADIDAS • GOALKEEPING</p>
+
+            <h1>ADIDAS PREDATOR PRO GOALKEEPER GLOVES</h1>
+
+            <p class="product-page-price">$129.99</p>
+
+            <p class="product-description">
+                Command your area. The Adidas Predator Pro
+                goalkeeper gloves pair a high-definition grip palm
+                with rubber strike elements and a snug negative cut
+                for confident catches and clean clearances.
+            </p>
+
+<!-- GLOVE SIZE SELECTOR -->
+
+<div class="product-options">
+
+    <label for="glove-size">SELECT GLOVE SIZE</label>
+
+    <select id="glove-size">
+        <option value="">Choose a size</option>
+        <option value="6">6</option>
+        <option value="6.5">6.5</option>
+        <option value="7">7</option>
+        <option value="7.5">7.5</option>
+        <option value="8">8</option>
+        <option value="8.5">8.5</option>
+        <option value="9">9</option>
+        <option value="9.5">9.5</option>
+        <option value="10">10</option>
+        <option value="10.5">10.5</option>
+        <option value="11">11</option>
+    </select>
+
+</div>
+
+<button class="product-buy-button" onclick="buyProduct()">
+    SHOP AT ADIDAS
+</button>
+
+        </div>
+
+    </section>
+
+<!-- SIZE ALERT POPUP -->
+
+<div class="size-popup" id="size-popup">
+
+    <div class="size-popup-content">
+
+        <h2>SIZE REQUIRED</h2>
+
+        <p>Please select your glove size before continuing.</p>
+
+        <button onclick="closeSizePopup()">GOT IT</button>
+
+    </div>
+
+</div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 TOUCHLINE. ALL RIGHTS RESERVED.</p>
+            <p>BUILT FOR THE BEAUTIFUL GAME.</p>
+        </div>
+    </footer>
+
+<script>
+function buyProduct() {
+
+    const size = document.getElementById("glove-size").value;
+
+    if (size === "") {
+        document.getElementById("size-popup").classList.add("active");
+        return;
+    }
+
+    window.open(
+        "https://www.adidas.com/us/search?q=predator+pro+goalkeeper+gloves",
+        "_blank"
+    );
+
+}
+
+function closeSizePopup() {
+    document.getElementById("size-popup").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
