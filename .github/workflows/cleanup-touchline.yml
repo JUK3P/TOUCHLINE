@@ -1,0 +1,36 @@
+name: Clean up TOUCHLINE
+
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-touchline.yml'
+      - '.github/workflows/cleanup-touchline.js'
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Clean up site files
+        run: node .github/workflows/cleanup-touchline.js
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html cones.html f50.html inter.html jersey.html liverpool.html predator.html product.html shin-guards.html training-kit.html script.js style.css
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Clean up TOUCHLINE pages, styles, and script"
+          for i in 1 2 3 4 5 6 7 8; do
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 5
+            git pull --rebase origin main || true
+          done
+          exit 1
