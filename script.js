@@ -16,13 +16,17 @@ const amazonButton = document.getElementById("amazon-button");
 // OPEN AND CLOSE CART
 // =====================================
 
-cartButton.addEventListener("click", () => {
-    cartPanel.classList.add("active");
-});
+if (cartButton && cartPanel && closeCart) {
 
-closeCart.addEventListener("click", () => {
-    cartPanel.classList.remove("active");
-});
+    cartButton.addEventListener("click", () => {
+        cartPanel.classList.add("active");
+    });
+
+    closeCart.addEventListener("click", () => {
+        cartPanel.classList.remove("active");
+    });
+
+}
 
 
 // =====================================
@@ -77,14 +81,16 @@ function removeFromCart(index) {
 // =====================================
 
 const featuredButtons = document.querySelectorAll(
-    ".product-card .add-to-cart"
+    ".product-card .add-to-cart[onclick]"
 );
 
-featuredButtons.forEach(button => {
+document.querySelectorAll(".product-container .product-card").forEach(productCard => {
+
+    const button = productCard.querySelector(".add-to-cart");
+
+    if (!button) return;
 
     button.addEventListener("click", () => {
-
-        const productCard = button.closest(".product-card");
 
         const name = productCard.querySelector("h3").textContent;
 
@@ -174,6 +180,8 @@ const products = [
 const shopContainer = document.getElementById("shop-container");
 
 function displayProducts(category = "all") {
+
+    if (!shopContainer) return;
 
     shopContainer.innerHTML = "";
 
@@ -282,20 +290,24 @@ filterButtons.forEach(button => {
 // AMAZON PURCHASE BUTTON
 // =====================================
 
-amazonButton.addEventListener("click", () => {
+if (amazonButton) {
 
-    if (cart.length === 0) return;
+    amazonButton.addEventListener("click", () => {
 
-    const productNames = cart.map(item => item.name);
+        if (cart.length === 0) return;
 
-    const searchQuery = productNames.join(" ");
+        const productNames = cart.map(item => item.name);
 
-    const amazonURL = "https://www.amazon.com/s?k=" +
-        encodeURIComponent(searchQuery);
+        const searchQuery = productNames.join(" ");
 
-    window.open(amazonURL, "_blank");
+        const amazonURL = "https://www.amazon.com/s?k=" +
+            encodeURIComponent(searchQuery);
 
-});
+        window.open(amazonURL, "_blank");
+
+    });
+
+}
 
 
 // =====================================
@@ -330,3 +342,35 @@ document.querySelectorAll(".category-card").forEach(card => {
 // =====================================
 
 displayProducts();
+
+
+// =====================================
+// SCROLL REVEAL
+// =====================================
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!reduceMotion && "IntersectionObserver" in window) {
+
+    const revealTargets = document.querySelectorAll("section:not(.hero), .footer");
+
+    const revealObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+            }
+
+        });
+
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+    revealTargets.forEach(target => {
+        if (target.classList.contains("categories")) return;
+        target.classList.add("reveal");
+        revealObserver.observe(target);
+    });
+
+}
