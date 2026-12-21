@@ -139,6 +139,22 @@ const products = [
     },
 
     {
+        name: "Puma Future 7 Match FG/AG",
+        category: "cleats",
+        price: 89.99,
+        image: "Images/puma-future.jpg",
+        page: "puma-future.html"
+    },
+
+    {
+        name: "Nike Tiempo Legend 10 Academy",
+        category: "cleats",
+        price: 84.99,
+        image: "Images/tiempo.jpg",
+        page: "tiempo.html"
+    },
+
+    {
         name: "Liverpool FC 26-27 Home Kit",
         category: "jerseys",
         price: 99.99,
@@ -155,6 +171,22 @@ const products = [
     },
 
     {
+        name: "Adidas Tiro 26 Training Jacket",
+        category: "jerseys",
+        price: 74.99,
+        image: "Images/tiro-jacket.jpg",
+        page: "tiro-jacket.html"
+    },
+
+    {
+        name: "Puma teamFINAL 26 Training Jersey",
+        category: "jerseys",
+        price: 59.99,
+        image: "Images/puma-jersey.jpg",
+        page: "puma-jersey.html"
+    },
+
+    {
         name: "Training Essentials Kit",
         category: "accessories",
         price: 34.99,
@@ -168,6 +200,22 @@ const products = [
         price: 14.99,
         image: "Images/training-cones.jpg",
         page: "cones.html"
+    },
+
+    {
+        name: "Nike Flight Soccer Ball",
+        category: "accessories",
+        price: 162.00,
+        image: "Images/flight-ball.jpg",
+        page: "flight-ball.html"
+    },
+
+    {
+        name: "Adidas Predator Pro Goalkeeper Gloves",
+        category: "accessories",
+        price: 129.99,
+        image: "Images/goalkeeper-gloves.jpg",
+        page: "goalkeeper-gloves.html"
     }
 
 ];
